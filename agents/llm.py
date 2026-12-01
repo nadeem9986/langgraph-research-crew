@@ -1,5 +1,6 @@
 """One tiny OpenAI-compatible chat client. Pick a free provider with env vars.
 
+  LLM_PROVIDER=openai    needs OPENAI_API_KEY    (paid credits, platform.openai.com)
   LLM_PROVIDER=groq      needs GROQ_API_KEY      (free tier, console.groq.com)
   LLM_PROVIDER=gemini    needs GEMINI_API_KEY    (free tier, aistudio.google.com)
   LLM_PROVIDER=ollama    local, no key           (ollama serve + ollama pull qwen2.5:3b)
@@ -9,6 +10,7 @@ import hashlib, json, os, re, time
 from openai import OpenAI, APIStatusError
 
 PRESETS = {
+    "openai": ("https://api.openai.com/v1", "OPENAI_API_KEY", "gpt-4o-mini"),
     "groq": ("https://api.groq.com/openai/v1", "GROQ_API_KEY", "openai/gpt-oss-20b"),
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/", "GEMINI_API_KEY", "gemini-2.0-flash"),
     "ollama": ("http://localhost:11434/v1", None, "qwen2.5:3b"),
