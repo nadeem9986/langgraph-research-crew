@@ -62,10 +62,16 @@ def build_graph(llm, search, max_rounds=2, bar=7.0):
         body = "\n\n".join(f"## {f['role']}\n{f['text']}" for f in cur)
         prompt = (f"Goal: {state['goal']}\nWorker output:\n{body}\n\nScore 0-10 how well this answers the goal with supported claims "
                   'and cited sources. Reply with JSON only: {"score": number, "feedback": "one concrete fix"}')
-        try:
-            j = parse_json(llm([{"role": "user", "content": prompt}])); score, fb = float(j["score"]), str(j.get("feedback", ""))
-        except Exception:
-            score, fb = 0.0, "Judge reply was not valid JSON; tighten and cite sources."
+        score, fb = None, ""
+        for attempt in range(3):   # the judge model sometimes answers in prose or with an empty/odd reply: retry, then salvage a number
+            reply = ""
+            try:
+                reply = llm([{"role": "user", "content": prompt + ("" if attempt == 0 else "\nYour last reply was not valid JSON. Reply with ONLY the JSON object.")}])
+                j = parse_json(reply); score, fb = float(j["score"]), str(j.get("feedback", "")); break
+            except Exception:
+                m = re.search(r"score\W{0,6}(\d+(?:\.\d+)?)", reply or "", re.I)
+                if m and 0 <= float(m.group(1)) <= 10: score, fb = float(m.group(1)), (reply or "")[:300]; break
+        if score is None: score, fb = 0.0, "Judge reply was not valid JSON after 3 tries; tighten and cite sources."
         verdict = "accept" if score >= bar else ("revise" if state["round"] + 1 < max_rounds else "accept_best_effort")
         return {"score": score, "feedback": fb, "verdict": verdict, "round": state["round"] + (1 if verdict == "revise" else 0),
                 "scores": [(state["round"], score)],
