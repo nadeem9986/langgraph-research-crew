@@ -20,12 +20,14 @@ The LLM and the search tool are injected, so the graph is tested with fakes (no 
 ```bash
 python -m venv .venv && source .venv/bin/activate     # Python 3.10+
 pip install -r requirements.txt
-export LLM_PROVIDER=groq GROQ_API_KEY=...             # or gemini / ollama (local) / pollinations (no key)
+export LLM_PROVIDER=groq GROQ_API_KEY=...             # or openai / gemini / ollama (local) / pollinations (no key)
+# with OpenAI API credits instead:
+export LLM_PROVIDER=openai OPENAI_API_KEY=...         # model defaults to gpt-4o-mini, override with LLM_MODEL
 python -m agents.run "What is retrieval augmented generation and where does it fail?"
 pytest
 ```
 
-Free providers (see `agents/llm.py`): Groq and Gemini free tiers need a key; Ollama is local; `pollinations` needs no key but allows about 1 reply per 45 seconds per IP and is a public endpoint, so do not send private data. Free-tier limits change. `LLM_CACHE=./.cache` caches replies so reruns are free and an interrupted run resumes where it stopped. On `pollinations` a full run takes about 5 to 6 minutes because of that rate limit (7 or more model calls); with Groq or Gemini it takes seconds.
+Free providers (see `agents/llm.py`): Groq and Gemini free tiers need a key; Ollama is local; `pollinations` needs no key but allows about 1 reply per 45 seconds per IP and is a public endpoint, so do not send private data. Free-tier limits change. OpenAI (`LLM_PROVIDER=openai`) also works when you have API credits: it uses `gpt-4o-mini` by default (set `LLM_MODEL` to change it) and every run is billed to your OpenAI account. `LLM_CACHE=./.cache` caches replies so reruns are free and an interrupted run resumes where it stopped. On `pollinations` a full run takes about 5 to 6 minutes because of that rate limit (7 or more model calls); with Groq or Gemini it takes seconds.
 
 ## What was actually tested
 
