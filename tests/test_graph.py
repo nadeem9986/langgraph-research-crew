@@ -16,7 +16,7 @@ def make_llm(scores):
 
 def run(scores, **kw):
     llm = make_llm(scores)
-    return build_graph(llm, fake_search, **kw).invoke({"goal": "g", "findings": [], "log": []}), llm
+    return build_graph(llm, fake_search, **kw).invoke({"goal": "g", "findings": [], "log": [], "scores": []}), llm
 
 def test_parse_json_in_fences(): assert parse_json('x ```{"a": 1}``` y') == {"a": 1}
 
@@ -38,5 +38,18 @@ def test_bad_planner_json_falls_back():
     llm = make_llm([9]); orig = llm
     def bad(msgs):
         return "no json here" if "Split it into" in msgs[-1]["content"] else orig(msgs)
-    out = build_graph(bad, fake_search).invoke({"goal": "g", "findings": [], "log": []})
+    out = build_graph(bad, fake_search).invoke({"goal": "g", "findings": [], "log": [], "scores": []})
     assert out["plan"]["facts"].startswith("facts for")
+
+def test_writer_uses_best_scoring_round():
+    """A revision can score worse than the first try: the report must come from the best round, and the note shows that score."""
+    seen = []
+    base = make_llm([6, 3])
+    def llm(msgs):
+        p = msgs[-1]["content"]
+        if p.startswith("Goal:") and "Combine into" in p: seen.append(p)
+        if "worker." in p: return f"- text for round [{'rev' if 'reviewer asked' in p else 'first'}]"
+        return base(msgs)
+    out = build_graph(llm, fake_search).invoke({"goal": "g", "findings": [], "log": [], "scores": []})
+    assert "[first]" in seen[0] and "[rev]" not in seen[0]
+    assert "6.0/10" in out["report"]
