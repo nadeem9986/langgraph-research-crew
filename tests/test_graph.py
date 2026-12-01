@@ -53,3 +53,17 @@ def test_writer_uses_best_scoring_round():
     out = build_graph(llm, fake_search).invoke({"goal": "g", "findings": [], "log": [], "scores": []})
     assert "[first]" in seen[0] and "[rev]" not in seen[0]
     assert "6.0/10" in out["report"]
+
+
+def test_judge_retries_then_parses():
+    from agents.graph import build_graph
+    calls = {"judge": 0}
+    def llm(m):
+        t = m[0]["content"]
+        if "Score 0-10" in t:
+            calls["judge"] += 1
+            return "not json at all" if calls["judge"] == 1 else '{"score": 9, "feedback": "ok"}'
+        if "Split it into" in t: return '{"facts":"a","evidence":"b","risks":"c"}'
+        return "text"
+    out = build_graph(llm, lambda q: [{"title": "t", "url": "u", "snippet": "b"}]).invoke({"goal": "g", "findings": [], "log": [], "scores": []})
+    assert out["score"] == 9.0 and out["verdict"] == "accept"
