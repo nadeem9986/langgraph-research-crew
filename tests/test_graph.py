@@ -67,3 +67,14 @@ def test_judge_retries_then_parses():
         return "text"
     out = build_graph(llm, lambda q: [{"title": "t", "url": "u", "snippet": "b"}]).invoke({"goal": "g", "findings": [], "log": [], "scores": []})
     assert out["score"] == 9.0 and out["verdict"] == "accept"
+
+
+def test_openai_preset(monkeypatch):
+    """LLM_PROVIDER=openai reads OPENAI_API_KEY and defaults to the OpenAI API with gpt-4o-mini. No network call."""
+    from agents import llm as llm_mod
+    monkeypatch.setenv("LLM_PROVIDER", "openai")
+    monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
+    for v in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL"):
+        monkeypatch.delenv(v, raising=False)
+    base, key, model = llm_mod._conf()
+    assert base == "https://api.openai.com/v1" and key == "sk-test" and model == "gpt-4o-mini"
