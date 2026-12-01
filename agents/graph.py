@@ -22,6 +22,7 @@ class State(TypedDict, total=False):
     verdict: str
     report: str
     log: Annotated[list, operator.add]
+    scores: Annotated[list, operator.add]   # (round, score) per judge call, so the writer can use the best round
 
 def parse_json(text):
     """Pull the first {...} block out of a model reply (models often wrap JSON in prose or code fences)."""
@@ -67,17 +68,18 @@ def build_graph(llm, search, max_rounds=2, bar=7.0):
             score, fb = 0.0, "Judge reply was not valid JSON; tighten and cite sources."
         verdict = "accept" if score >= bar else ("revise" if state["round"] + 1 < max_rounds else "accept_best_effort")
         return {"score": score, "feedback": fb, "verdict": verdict, "round": state["round"] + (1 if verdict == "revise" else 0),
+                "scores": [(state["round"], score)],
                 "log": [f"judge r{state['round']}: score={score} verdict={verdict}"]}
 
     def route(state):
         return "revise" if state["verdict"] == "revise" else "write"
 
     def writer(state):
-        last = max(f["round"] for f in state["findings"])
-        cur = [f for f in state["findings"] if f["round"] == last]
+        best_round, best = max(state["scores"], key=lambda x: (x[1], x[0])) if state.get("scores") else (0, 0.0)   # a revision can score worse: keep the best round
+        cur = [f for f in state["findings"] if f["round"] == best_round]
         body = "\n\n".join(f"## {f['role']}\n{f['text']}" for f in cur)
-        note = "" if state["verdict"] == "accept" else f"\n\n> Note: judge score {state['score']}/10 after {max_rounds} rounds. Treat as a draft. Last feedback: {state['feedback']}"
-        out = llm([{"role": "user", "content": f"Goal: {state['goal']}\nCombine into a short report with a 2-sentence summary then the sections. Keep citations.\n\n{body}"}])
+        note = "" if state["verdict"] == "accept" else f"\n\n> Note: judge score {best}/10 (best of {len(state['scores'])} rounds) after {max_rounds} rounds. Treat as a draft. Last feedback: {state['feedback']}"
+        out = llm([{"role": "user", "content": f"Goal: {state['goal']}\nCombine into a short report with a 2-sentence summary then the sections. Keep citations. Use only facts, numbers and URLs that appear in the findings below; add nothing new.\n\n{body}"}])
         return {"report": out + note, "log": ["writer: done"]}
 
     g = StateGraph(State)
