@@ -119,40 +119,46 @@ def main():
 
 PAGE = r"""<!doctype html><html><head><meta charset="utf-8"><title>Research crew</title><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--p:#6750A4;--onp:#fff;--pc:#EADDFF;--sc:#E8DEF8;--bg:#FEF7FF;--sf:#F3EDF7;--sf2:#ECE6F0;--on:#1D1B20;--onv:#49454F;--ol:#CAC4D0;--ok:#146C2E;--okc:#C4EED0;--wn:#7A5900;--wnc:#FFDF9E;--er:#B3261E;--erc:#F9DEDC}
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 Roboto,"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--on)}
-.top{background:var(--sf);padding:20px 24px 22px;box-shadow:0 1px 3px rgba(0,0,0,.12)}.top-in{max-width:1100px;margin:auto}
-h1{font-size:22px;font-weight:500;margin:0 0 14px;display:flex;align-items:center;gap:10px}h1 i{width:34px;height:34px;border-radius:12px;background:var(--p);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px}
-.bar{display:flex;gap:12px;flex-wrap:wrap}
-input{flex:1;min-width:260px;height:56px;padding:0 16px;border-radius:28px;border:1px solid var(--ol);background:#fff;color:var(--on);font:inherit;outline:0}input:focus{border:2px solid var(--p);padding:0 15px}
-button{height:56px;padding:0 28px;border-radius:28px;border:0;background:var(--p);color:var(--onp);font:500 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}button:hover{box-shadow:0 3px 8px rgba(103,80,164,.45)}button:disabled{background:var(--sf2);color:#1d1b2060;box-shadow:none;cursor:wait}
-main{padding:22px 24px 60px;max-width:1100px;margin:auto}.meta{color:var(--onv);font-size:13.5px;margin-bottom:18px;min-height:20px}
-h2{font-size:14px;font-weight:500;letter-spacing:.1px;color:var(--onv);margin:26px 0 10px}
-.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px}@media(max-width:850px){.flow{grid-template-columns:1fr}}.wide{margin-bottom:6px}.wide>.workers{margin-top:12px}
-.box{background:var(--sf);border-radius:16px;padding:16px;transition:.25s}.box h3{margin:0 0 10px;font-size:12px;font-weight:500;letter-spacing:.8px;text-transform:uppercase;color:var(--onv)}
-.st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:8px;font-size:12.5px;font-weight:500}
-.idle{background:var(--sf2);color:var(--onv)}.working{background:var(--wnc);color:var(--wn)}.done{background:var(--okc);color:var(--ok)}.err{background:var(--erc);color:var(--er)}
+:root{--p:#6D3FD9;--p2:#9B6CFF;--pd:#4B24A8;--pc:#EFE7FF;--pc2:#F7F2FF;--bg:#FFFFFF;--on:#1B1530;--onv:#6B6482;--ok:#5B2FC4;--er:#B3261E;--erc:#FDECEA;--sh:0 10px 30px rgba(109,63,217,.10),0 2px 6px rgba(27,21,48,.05)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 "Google Sans",Roboto,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--on)}
+.top{background:linear-gradient(135deg,#F4EDFF 0%,#FFFFFF 55%,#F1E8FF 100%);padding:38px 24px 34px;border-radius:0 0 36px 36px}.top-in{max-width:1100px;margin:auto}
+h1{font-size:34px;font-weight:700;letter-spacing:-.5px;margin:0 0 4px;display:flex;align-items:center;gap:14px}
+h1 span{background:linear-gradient(90deg,var(--pd),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 i{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;display:grid;place-items:center;font-style:normal;font-size:22px;box-shadow:0 8px 20px rgba(109,63,217,.35)}
+.sub{color:var(--onv);margin:0 0 22px 60px;font-size:14.5px}@media(max-width:600px){.sub{margin-left:0}}
+.bar{display:flex;gap:12px;flex-wrap:wrap;background:#fff;padding:8px;border-radius:36px;box-shadow:var(--sh)}
+input{flex:1;min-width:240px;height:52px;padding:0 20px;border-radius:26px;border:0;background:transparent;color:var(--on);font:inherit;font-size:16px;outline:0}
+button{height:52px;padding:0 30px;border-radius:26px;border:0;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(109,63,217,.35);transition:.2s}
+button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(109,63,217,.45)}button:disabled{background:var(--pc);color:#6D3FD980;box-shadow:none;cursor:wait;transform:none}
+main{padding:26px 24px 70px;max-width:1100px;margin:auto}.meta{color:var(--onv);font-size:13.5px;margin-bottom:16px;min-height:20px;text-align:center}
+h2{font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--p);margin:32px 0 12px}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}@media(max-width:850px){.flow{grid-template-columns:1fr}}.wide{margin-bottom:6px}.wide>.workers{margin-top:14px}
+.box{background:#fff;border-radius:24px;padding:20px;box-shadow:var(--sh);transition:.3s;position:relative}
+.box h3{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--on);display:flex;align-items:center;gap:10px}
+.box h3 em{font-style:normal;width:28px;height:28px;border-radius:10px;background:var(--pc);color:var(--p);display:grid;place-items:center;font-size:13px;font-weight:700}
+.st{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 14px;border-radius:14px;font-size:12.5px;font-weight:600}
+.idle{background:#F3F0F8;color:var(--onv)}.working{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}.done{background:var(--pc);color:var(--ok)}.done::before{content:"\2713"}.err{background:var(--erc);color:var(--er)}
 .working::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.flow .box:has(.working),.workers .box:has(.working){background:#fff;box-shadow:0 2px 10px rgba(103,80,164,.25);outline:2px solid var(--pc)}
-.workers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}@media(max-width:850px){.workers{grid-template-columns:1fr}}
-.workers .box{background:#fff;border:1px solid var(--ol)}.scr{background:#fff;border:1px solid var(--ol)}
-.feed{margin-top:12px;max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:8px}.feed.big{background:var(--sf);border-radius:16px;padding:12px;max-height:420px}
-.step{border-radius:12px;padding:8px 12px;font-size:13px;background:var(--sf);animation:in .3s}.workers .step{background:var(--sf)}@keyframes in{from{transform:translateY(6px)}}
-.step b{font-weight:500;color:var(--p)}.step.res{background:var(--okc)}.step.err{background:var(--erc)}.step .sm{color:var(--onv);font-size:12px;word-break:break-all}
-details summary{cursor:pointer;color:var(--p);font-size:12.5px;margin-top:4px}details pre{white-space:pre-wrap;margin:6px 0 0;font:12px/1.5 ui-monospace,monospace;color:var(--on);max-height:260px;overflow:auto}
-.txt{white-space:pre-wrap;font-size:13.5px;color:var(--on);margin-top:10px}.small{font-size:12.5px;color:var(--onv);word-break:break-all;margin-top:8px}
-#log{background:var(--sf);border-radius:16px;padding:12px 16px;font:12.5px/1.7 ui-monospace,"Roboto Mono",monospace;max-height:280px;overflow:auto;color:var(--onv)}
-#report{white-space:pre-wrap;background:#fff;border-radius:16px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.2);border-left:6px solid var(--p);display:none;font-size:15px}
-a{color:var(--p)}.score{font-size:32px;font-weight:500;color:var(--p);line-height:1.1;margin-top:8px}.score .small{font-size:12px}
+.box:has(.working){box-shadow:0 14px 40px rgba(109,63,217,.28);transform:translateY(-2px)}
+.workers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:850px){.workers{grid-template-columns:1fr}}
+.workers .box{background:var(--pc2);box-shadow:none}.workers .box:has(.working){background:#fff;box-shadow:0 12px 32px rgba(109,63,217,.25)}
+.feed{margin-top:14px;max-height:520px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.step{border-radius:16px;padding:10px 14px;font-size:13px;background:var(--pc2);animation:in .35s}.workers .step{background:#fff}@keyframes in{from{transform:translateY(8px);opacity:0}}
+.step b{font-weight:600;color:var(--pd)}.step.res{background:var(--pc)}.workers .step.res{background:var(--pc)}.step.err{background:var(--erc)}.step .sm{color:var(--onv);font-size:12px;word-break:break-all}
+details summary{cursor:pointer;color:var(--p);font-size:12.5px;margin-top:4px;font-weight:500}details pre{white-space:pre-wrap;margin:6px 0 0;font:12px/1.5 ui-monospace,monospace;color:var(--on);max-height:260px;overflow:auto}
+.txt{white-space:pre-wrap;font-size:13.5px;color:var(--on);margin-top:12px}.small{font-size:12.5px;color:var(--onv);word-break:break-all;margin-left:6px}
+#log{background:#FAF8FF;border-radius:20px;padding:14px 18px;font:12.5px/1.7 ui-monospace,"Roboto Mono",monospace;max-height:280px;overflow:auto;color:var(--onv)}
+#report{white-space:pre-wrap;background:linear-gradient(180deg,#fff,#FAF7FF);border-radius:28px;padding:28px 30px;box-shadow:0 18px 50px rgba(109,63,217,.18);display:none;font-size:15.5px;line-height:1.7}
+a{color:var(--p)}.score{font-size:44px;font-weight:700;line-height:1.1;margin-top:10px;background:linear-gradient(90deg,var(--pd),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}.score .small{font-size:12px;-webkit-text-fill-color:var(--onv)}
 </style></head><body>
-<div class="top"><div class="top-in"><h1><i>&#10022;</i>Research crew</h1><div class="bar"><input id="goal" placeholder="Ask a research question..." value="What is retrieval augmented generation and where does it fail?"><button id="go">Run research</button></div></div></div>
+<div class="top"><div class="top-in"><h1><i>&#10022;</i><span>Research crew</span></h1><p class="sub">Four AI roles research your question together. Watch every step live.</p><div class="bar"><input id="goal" placeholder="Ask a research question..." value="What is retrieval augmented generation and where does it fail?"><button id="go">Run research</button></div></div></div>
 <main><div class="meta" id="meta">Idle. Type a question and press Run.</div>
 <div class="flow">
-<div class="box scr"><h3>Screen 1 &middot; Planner</h3><span class="st idle" id="s-planner">waiting</span><div class="txt" id="t-planner"></div><div class="feed" id="feed-planner"></div></div>
-<div class="box scr"><h3>Screen 3 &middot; Judge</h3><span class="st idle" id="s-judge">waiting</span><div id="t-judge"></div><div class="feed" id="feed-judge"></div></div>
-<div class="box scr"><h3>Screen 4 &middot; Writer</h3><span class="st idle" id="s-writer">waiting</span><div class="feed" id="feed-writer"></div></div>
+<div class="box scr"><h3><em>1</em>Planner</h3><span class="st idle" id="s-planner">waiting</span><div class="txt" id="t-planner"></div><div class="feed" id="feed-planner"></div></div>
+<div class="box scr"><h3><em>3</em>Judge</h3><span class="st idle" id="s-judge">waiting</span><div id="t-judge"></div><div class="feed" id="feed-judge"></div></div>
+<div class="box scr"><h3><em>4</em>Writer</h3><span class="st idle" id="s-writer">waiting</span><div class="feed" id="feed-writer"></div></div>
 </div>
-<div class="box scr wide"><h3>Screen 2 &middot; Workers (3 run in parallel)</h3><span class="st idle" id="s-workers">waiting</span> <span class="small" id="t-workers"></span><div class="workers" id="workers"></div></div>
+<div class="box scr wide"><h3><em>2</em>Workers <span class="small">3 run in parallel</span></h3><span class="st idle" id="s-workers">waiting</span> <span class="small" id="t-workers"></span><div class="workers" id="workers"></div></div>
 <h2>Final report</h2><div id="report"></div>
 <h2>Live log</h2><div id="log"></div></main>
 <script>
@@ -162,7 +168,7 @@ function st(id,cls,txt){const e=$(id);e.className="st "+cls+(cls=="working"?" pu
 function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
 function reset(){since=0;$("log").innerHTML="";$("report").style.display="none";$("workers").innerHTML="";$("t-planner").textContent="";$("t-judge").innerHTML="";["planner","judge","writer"].forEach(n=>$("feed-"+n).innerHTML="");$("t-workers").textContent="";
  ["planner","workers","judge","writer"].forEach(n=>st("s-"+n,"idle","waiting"));
- roles.forEach(r=>{$("workers").insertAdjacentHTML("beforeend",`<div class="box wk" id="w-${r}"><h3>Worker: ${r}</h3><span class="st idle" id="ws-${r}">waiting</span><div class="feed" id="feed-${r}"></div></div>`)})}
+ roles.forEach(r=>{$("workers").insertAdjacentHTML("beforeend",`<div class="box wk" id="w-${r}"><h3>${r}</h3><span class="st idle" id="ws-${r}">waiting</span><div class="feed" id="feed-${r}"></div></div>`)})}
 function log(e,msg){const d=document.createElement("div");d.textContent=((e.t-t0).toFixed(1)).padStart(6)+"s  "+msg;$("log").appendChild(d);$("log").scrollTop=1e9}
 let wdone={};
 function step(target,html,cls){const f=$(target);if(!f)return;const d=document.createElement("div");d.className="step "+(cls||"");d.innerHTML=html;f.appendChild(d);f.scrollTop=1e9}
